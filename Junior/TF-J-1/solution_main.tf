@@ -23,13 +23,15 @@ resource "random_id" "suffix" {
 # - Code is valid (passes terraform validate)
 # - Creates a GCS bucket in europe-west3
 # - Name is unique via random_id
-# - Uses uniform bucket-level access and force_destroy for cleanup
+# - Uses uniform bucket-level access and protects non-empty buckets from deletion
 
 resource "google_storage_bucket" "bucket" {
   name                        = "db-ms-tf-j-1-${random_id.suffix.hex}"
   location                    = "europe-west3"
   uniform_bucket_level_access = true
-  force_destroy               = true
+  project                     = var.project_id
+  public_access_prevention    = "enforced"
+  force_destroy               = false
 }
 
 # TF-J-2: Output the bucket name
