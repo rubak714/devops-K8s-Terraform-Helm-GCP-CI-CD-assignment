@@ -29,6 +29,7 @@ jobs:
         working-directory: Junior/TF-J-1
         run: |
           terraform fmt -check -recursive
-          terraform init -input=false -backend=false -lockfile=readonly
+          # Terraform verifies the signed ZIP hashes and adds this runner's unpacked hash.
+          terraform init -input=false -backend=false
           terraform validate
           terraform test

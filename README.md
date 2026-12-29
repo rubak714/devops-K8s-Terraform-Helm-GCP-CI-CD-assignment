@@ -28,11 +28,11 @@ Look at `spec.template.metadata.labels`. The extra team label should appear alon
 
 ## 2. Check a storage configuration
 
-Use Terraform 1.7+ for mock providers. Initialisation needs network access to download the locked provider binaries. No GCP login is needed. Use a fresh checkout.
+Use Terraform 1.7+ for mock providers. Initialisation needs network access to download the locked provider binaries. No GCP login is needed. Use a fresh checkout. Terraform can add a platform-specific checksum to the local lock file after verifying the downloaded package.
 
 ```sh
 terraform -chdir=Junior/TF-J-1 fmt -check -recursive
-terraform -chdir=Junior/TF-J-1 init -input=false -backend=false -lockfile=readonly
+terraform -chdir=Junior/TF-J-1 init -input=false -backend=false
 terraform -chdir=Junior/TF-J-1 validate
 terraform -chdir=Junior/TF-J-1 test
 ```
