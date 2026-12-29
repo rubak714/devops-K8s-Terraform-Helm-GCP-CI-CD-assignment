@@ -1,3 +1,8 @@
+{{- range $key := list "app.kubernetes.io/name" "app.kubernetes.io/instance" "app.kubernetes.io/managed-by" }}
+{{- if hasKey $.Values.podLabels $key }}
+{{- fail (printf "podLabels cannot override reserved label %s" $key) }}
+{{- end }}
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 
@@ -29,6 +34,7 @@ spec:
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      automountServiceAccountToken: false
       serviceAccountName: {{ include "simple-nginx-chart.serviceAccountName" . }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
